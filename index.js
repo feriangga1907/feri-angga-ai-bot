@@ -1,6 +1,7 @@
 
 import 'dotenv/config';
 import { Telegraf, Markup } from 'telegraf';
+import { createServer } from 'node:http';
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 const OWNER_ID = process.env.OWNER_ID;
@@ -53,7 +54,16 @@ bot.hears('📂 Riwayat Video', (ctx) => {
   ctx.reply('Belum ada riwayat video.');
 });
 
+const server = createServer((req, res) => {
+  res.end('FERI ANGGA AI BOT AKTIF');
+});
+
+server.listen(process.env.PORT || 3000, '0.0.0.0');
+
 bot.launch().then(() => console.log('FERI ANGGA AI AKTIF'));
 
 process.once('SIGINT', () => bot.stop('SIGINT'));
 process.once('SIGTERM', () => bot.stop('SIGTERM'));
+
+
+
